@@ -1,0 +1,34 @@
+{
+  "name": "last-shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Last Shell: a turn-based 1v1 low-poly shotgun duel for Game Hub.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:sql": "vitest run --config vitest.sql.config.ts",
+    "test:browser": "playwright test",
+    "backend:local": "node scripts/local-backend.ts",
+    "check:performance": "node scripts/fps.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.8",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}
