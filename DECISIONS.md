@@ -5,7 +5,7 @@ Choices made while building v1 where the build plan was silent, or where the bui
 ## Changes requested after the plan
 
 - **Player vs Bot.** The plan listed bots as out of scope; the user asked for a bot mode. It runs on the client with a local copy of the rules (`src/shared/engine.ts`, the same module that serves as the dev mock). It is available on the standalone site (**Play vs Bot**) and inside a Game Hub lobby page (**Practice vs bot**, no lobby or backend involved). Hub multiplayer matches still run only in SQL. The bot (`src/shared/bot.ts`) decides only from its own view: public counts, items, health and its own X-Ray result, never the shell order. Reason: a server-side bot would need SQL strategy code and a seat without an Auth user for a mode that has nothing to protect; a local bot keeps the backend and its budget untouched.
-- **Repository and deployment** are private + GitHub Pages as the user asked (see the final report for whether Pages could be enabled on a private repository).
+- **Repository visibility:** the repository was created private as asked, but GitHub Pages is not available for private repositories on the account's free plan, so with the user's approval it was made public.
 
 ## Rules
 
@@ -24,7 +24,7 @@ Choices made while building v1 where the build plan was silent, or where the bui
 - `shell_action` takes a seventh optional argument, `p_since`, so an action returns the events after the caller's last seen event. The six arguments from the plan are unchanged.
 - The room's starting arena is resolved once (Random picks at start); settings lock at Start.
 - Event log: the latest 200 events per lobby are kept; a view returns at most 64 after `p_since`. A client that falls further behind jumps to the current state.
-- `dispatch_room_game` keeps every branch on `main` and also routes `prop-hunt` and `sniper-duels`, whose pull requests are open, so this migration can land in any order relative to them. A branch with no catalog row is unreachable.
+- The migration (`20261215030000_last_shell_rooms.sql`) runs after the hub's `20261215013538_embedded_multiplayer_games` and replaces `dispatch_room_game` with that version plus a `last-shell` branch; no other branch changes.
 - The catalog row ships with `playable=false`, as the plan says.
 
 ## Client
@@ -46,6 +46,6 @@ Choices made while building v1 where the build plan was silent, or where the bui
 
 ## Hub integration
 
-- Built on branch `add-last-shell` from `Kumori1313/game-hub` `main` (31501d2) in a separate worktree, `Desktop/Game-Hub-last-shell`, so the existing checkout on `add-prop-hunt` was left untouched.
+- Built on branch `add-last-shell` in a separate worktree, `Desktop/Game-Hub-last-shell`, so the existing checkout on `add-prop-hunt` was left untouched. Rebased onto `main` 4bf39fc (Prop Hunt and Sniper Duels) and registered in the hub's `src/embedded-games.js` behind `VITE_ENABLE_LAST_SHELL`; the room page stays Last Shell's own because its matches run on the server, not in the host's browser.
 - The match frame opens automatically for both players when the match starts (and after a refresh); **Reopen match** brings it back if closed. The frame reuses the hub's existing full-screen match stage styles.
-- Not pushed, no pull request, no migration applied, no Actions variable set: each needs the user's go-ahead because it touches a friend's shared project.
+- Opened as Kumori1313/game-hub#4 from the Vortezler fork. No migration applied and no Actions variable set: those need the user's go-ahead because they touch a friend's shared project.
